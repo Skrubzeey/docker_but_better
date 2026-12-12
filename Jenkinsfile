@@ -15,14 +15,25 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Instalowanie uv...'
-                sh 'python -m pip install --no-cache-dir uv'
+                echo 'Przygotowanie katalogu użytkownika...'
+                sh '''
+                    export HOME="$WORKSPACE/.home"
+                    mkdir -p "$HOME"
+                    export PATH="$HOME/.local/bin:$PATH"
 
-                echo 'Instalowanie zależności projektu...'
-                sh 'uv sync --locked --no-install-project'
+                    echo "HOME=$HOME"
+                    echo "PATH=$PATH"
 
-                sh 'uv run pytest --version'
-                sh 'uv run ruff --version'
+                    echo 'Instalowanie uv...'
+                    python -m pip install --user --no-cache-dir uv
+
+                    echo 'Instalowanie zależności projektu...'
+                    uv sync --locked --no-install-project
+
+                    echo 'Sprawdzanie narzędzi...'
+                    uv run pytest --version
+                    uv run ruff --version
+                '''
             }
         }
 
