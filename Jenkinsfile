@@ -8,7 +8,7 @@ pipeline {
 
     environment {
         HOME = "${WORKSPACE}/.home"
-        PATH = "${WORKSPACE}/.home/.local/bin:${PATH}"
+        PYTHONUSERBASE = "${WORKSPACE}/.home/.local"
     }
 
     stages {
@@ -27,28 +27,28 @@ pipeline {
                 sh 'python -m pip install --user --no-cache-dir uv'
 
                 echo 'Instalowanie zależności projektu...'
-                sh 'uv sync --locked --no-install-project'
+                sh 'python -m uv sync --locked --no-install-project'
 
                 echo 'Sprawdzanie narzędzi...'
-                sh 'uv run pytest --version'
-                sh 'uv run ruff --version'
+                sh 'python -m uv run pytest --version'
+                sh 'python -m uv run ruff --version'
             }
         }
 
         stage('Lint') {
             steps {
                 echo 'Sprawdzanie formatowania kodu...'
-                sh 'uv run ruff format --check .'
+                sh 'python -m uv run ruff format --check .'
 
                 echo 'Sprawdzanie jakości kodu...'
-                sh 'uv run ruff check .'
+                sh 'python -m uv run ruff check .'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Uruchamianie testów jednostkowych...'
-                sh 'uv run pytest -v'
+                sh 'python -m uv run pytest -v'
             }
         }
     }
