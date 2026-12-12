@@ -2,7 +2,6 @@ pipeline {
     agent {
         docker {
             image 'skrubzeey/diabetes-pipeline:latest'
-            args '-v $WORKSPACE/data:/app/data -v $WORKSPACE/models:/app/models'
         }
     }
 
@@ -15,9 +14,15 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Build stage - przygotowanie projektu'
-                sh 'python --version'
-                sh 'pwd'
+                echo 'Instalowanie uv...'
+                sh 'python -m pip install --no-cache-dir uv'
+
+                echo 'Instalowanie zależności projektu...'
+                sh 'uv sync --locked --no-install-project'
+
+                echo 'Sprawdzanie narzędzi...'
+                sh 'uv run pytest --version'
+                sh 'uv run ruff --version'
             }
         }
     }
