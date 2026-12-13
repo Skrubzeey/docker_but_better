@@ -50,5 +50,27 @@ pipeline {
                 sh 'python -m uv run pytest -v'
             }
         }
+
+        stage('Train model') {
+            steps {
+                echo 'Przygotowanie katalogu na model...'
+                sh 'mkdir -p models'
+
+                echo 'Trenowanie modelu z parametrami z pliku .env.train...'
+                sh '''
+                    set -a
+                    . ./.env.train
+                    set +a
+
+                    DATA_PATH="$WORKSPACE/data" \
+                    MODEL_DIR="$WORKSPACE/models" \
+                    python -m uv run python train.py
+                '''
+
+                echo 'Przygotowanie artefaktu model.pkl...'
+                sh 'cp models/pipeline.pkl models/model.pkl'
+            }
+        }
+
     }
 }
