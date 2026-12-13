@@ -73,4 +73,11 @@ pipeline {
         }
 
     }
+    post {
+        success {
+            archiveArtifacts artifacts: 'models/model.pkl',
+                             fingerprint: true
+        }
+    }
+
 }
