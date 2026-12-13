@@ -15,7 +15,7 @@ def sample_df():
 def test_split_data_size(sample_df):
     X_train, X_test, y_train, y_test = split_data(sample_df, test_size=0.2, seed=42)
 
-    assert len(X_train) == 8
+    assert len(X_train) == 999 # zmiana z 8 na 999 dla wywołania awarii
     assert len(X_test) == 2
     assert len(y_train) == 8
     assert len(y_test) == 2
