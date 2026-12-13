@@ -1,6 +1,8 @@
-import pandas as pd
-import numpy as np
 import os
+
+import numpy as np
+import pandas as pd
+
 
 # funkcja do zapisania danych w dataframe
 def load_data(path):
@@ -14,7 +16,7 @@ def split_data(df, test_size, seed):
     y = df["Outcome"]
 
     n = len(y)
-    split = int(n*test_size)
+    split = int(n * test_size)
     rng = np.random.default_rng(seed)
 
     indices = rng.permutation(len(y))
