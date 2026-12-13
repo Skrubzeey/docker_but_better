@@ -1,3 +1,4 @@
+
 pipeline {
     agent {
         docker {
@@ -56,14 +57,12 @@ pipeline {
                 echo 'Przygotowanie katalogu na model...'
                 sh 'mkdir -p models'
 
-                echo 'Trenowanie modelu z parametrami z pliku .env.train...'
+                echo 'Trenowanie modelu...'
                 sh '''
-                    set -a
-                    . ./.env.train
-                    set +a
-
                     DATA_PATH="$WORKSPACE/data" \
                     MODEL_DIR="$WORKSPACE/models" \
+                    TEST_SIZE=0.2 \
+                    RANDOM_SEED=42 \
                     python -m uv run python train.py
                 '''
 
@@ -71,13 +70,12 @@ pipeline {
                 sh 'cp models/pipeline.pkl models/model.pkl'
             }
         }
-
     }
+
     post {
         success {
             archiveArtifacts artifacts: 'models/model.pkl',
                              fingerprint: true
         }
     }
-
 }
