@@ -18,6 +18,7 @@ jobs:
       MODEL_DIR: ${{ github.workspace }}/models
       TEST_SIZE: 0.2
       RANDOM_SEED: 42
+      MIN_ACCURACY: 0.75
 
     steps:
       - name: Checkout repository
@@ -47,6 +48,9 @@ jobs:
 
       - name: Run tests
         run: pytest -v
+
+      - name: Prepare data
+        run: python prepare_data.py
 
       - name: Train model
         run: |
