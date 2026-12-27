@@ -1,4 +1,3 @@
-
 pipeline {
     agent {
         docker {
@@ -52,17 +51,28 @@ pipeline {
             }
         }
 
-        stage('Train model') {
+        stage('Data prep') {
+            steps {
+                echo 'Przygotowanie i podział danych...'
+
+                sh '''
+                    DATA_PATH="$WORKSPACE/data" \
+                    TEST_SIZE=0.2 \
+                    RANDOM_SEED=42 \
+                    python -m uv run python prepare_data.py
+                '''
+            }
+        }
+
+        stage('Train') {
             steps {
                 echo 'Przygotowanie katalogu na model...'
                 sh 'mkdir -p models'
 
                 echo 'Trenowanie modelu...'
+
                 sh '''
-                    DATA_PATH="$WORKSPACE/data" \
                     MODEL_DIR="$WORKSPACE/models" \
-                    TEST_SIZE=0.2 \
-                    RANDOM_SEED=42 \
                     python -m uv run python train.py
                 '''
 
