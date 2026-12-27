@@ -16,16 +16,16 @@ def prepare_data(data_path, output_path, test_size, seed):
 
     joblib.dump(
         (X_train, X_test, y_train, y_test),
-        output_path / "preped_data.pkl",
+        output_path / "prepared_data.pkl",
     )
 
 
 if __name__ == "__main__":
-    load_dotenv()
+    load_dotenv(".env.train")
 
     DATA_PATH = Path(os.getenv("DATA_PATH"))
     TEST_SIZE = float(os.getenv("TEST_SIZE"))
     RANDOM_SEED = int(os.getenv("RANDOM_SEED"))
-    OUTPUT_PATH = Path("preped_data")
+    OUTPUT_PATH = Path("prepared_data")
 
     prepare_data(DATA_PATH, OUTPUT_PATH, TEST_SIZE, RANDOM_SEED)
