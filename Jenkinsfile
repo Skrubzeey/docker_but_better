@@ -92,7 +92,10 @@ pipeline {
         stage('Evaluate') {
             steps {
                 echo "Ewaluacja modelu z minimalnym progiem ${MIN_ACCURACY}..."
-                sh 'python -m uv run python evaluate.py --min-accuracy "$MIN_ACCURACY"'
+                sh '''
+                    MODEL_DIR="$WORKSPACE/models" \
+                    python -m uv run python evaluate.py --min-accuracy "$MIN_ACCURACY"
+                '''
             }
         }
     }
