@@ -1,5 +1,5 @@
-from pathlib import Path
 import os
+from pathlib import Path
 
 import joblib
 from dotenv import load_dotenv
@@ -9,13 +9,10 @@ from sklearn.preprocessing import StandardScaler
 
 
 def train_pipeline(path, output_path):
-    X_train, _, y_train, _ = joblib.load(
-        path / "prepared_data.pkl"
-    )
+    X_train, _, y_train, _ = joblib.load(path / "prepared_data.pkl")
 
     pipeline = Pipeline(
-        [("scaler", StandardScaler()),
-         ("classifier", LogisticRegression())]
+        [("scaler", StandardScaler()), ("classifier", LogisticRegression())]
     )
     pipeline.fit(X_train, y_train)
     joblib.dump(pipeline, os.path.join(output_path, "pipeline.pkl"))

@@ -1,7 +1,7 @@
-from pathlib import Path
-import joblib
 import os
+from pathlib import Path
 
+import joblib
 from dotenv import load_dotenv
 
 from data_prep import load_data, split_data
@@ -17,7 +17,6 @@ def prepare_data(data_path, output_path, test_size, seed):
     joblib.dump(
         (X_train, X_test, y_train, y_test),
         output_path / "preped_data.pkl",
-
     )
 
 

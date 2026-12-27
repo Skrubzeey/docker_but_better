@@ -80,6 +80,19 @@ pipeline {
                 sh 'cp models/pipeline.pkl models/model.pkl'
             }
         }
+        stage('Evaluate') {
+            steps {
+                echo 'Ewaluacja wytrenowanego modelu...'
+
+                sh '''
+                MODEL_DIR="$WORKSPACE/models" \
+                MIN_ACCURACY=0.75 \
+                python -m uv run python evaluate.py
+                '''
+            }
+        }
+    }
+}
     }
 
     post {
