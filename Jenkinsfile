@@ -16,7 +16,7 @@ pipeline {
     environment {
         HOME = "${WORKSPACE}/.home"
         PYTHONUSERBASE = "${WORKSPACE}/.home/.local"
-        MIN_ACCURACY = '1.10'
+        MIN_ACCURACY = '0.70'
     }
 
     stages {

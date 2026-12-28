@@ -52,6 +52,6 @@ if __name__ == "__main__":
     METRICS_PATH = Path("metrics.json")
     MIN_ACCURACY = args.min_accuracy
     if MIN_ACCURACY is None:
-        MIN_ACCURACY = float(os.getenv("MIN_ACCURACY", "1.10"))
+        MIN_ACCURACY = float(os.getenv("MIN_ACCURACY", "0.70"))
 
     evaluate_model(DATA_PATH, MODEL_DIR, METRICS_PATH, MIN_ACCURACY)
